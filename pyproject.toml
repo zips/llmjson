@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmjson"
+version = "0.1.0"
+description = "Get valid JSON out of an LLM reply: strips the chatter, repairs common mistakes and closes output that was cut off."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+llmjson = "llmjson:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["llmjson"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
